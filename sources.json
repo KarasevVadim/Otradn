@@ -1,0 +1,589 @@
+{
+  "_описание": "Источники новостей для дайджеста. level: 1 = район Отрадное, 2 = СВАО, 3 = Москва (приоритет отбора по убыванию). type: rss = RSS/Atom-лента, telegram = веб-превью t.me/s/<канал>, html = разбор страницы (заполняется индивидуально позже).",
+  "sources": [
+    {
+      "name": "Наше Отрадное",
+      "url": "https://gazeta-otradnoe.ru/feed/",
+      "type": "rss",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Управа Отрадное (Telegram)",
+      "url": "https://t.me/s/uprava_otradnoe",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "СОСЕДИ Отрадное (Telegram)",
+      "url": "https://t.me/s/sosedi_otradnoe",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Префектура СВАО (svao.mos.ru)",
+      "url": "https://svao.mos.ru/presscenter/news/",
+      "type": "html",
+      "parser": "svao_mos",
+      "level": 2,
+      "enabled": true,
+      "_note": "Окружные новости префектуры; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Московский муниципальный вестник (Отрадное)",
+      "url": "https://amom-mmv.ru/otradnoe/",
+      "type": "rss",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Управа района Отрадное (сайт)",
+      "url": "https://otradnoe.mos.ru/",
+      "type": "html",
+      "parser": "otradnoe_mos",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Мос.ру — мой район Отрадное (JS-приложение, без API)",
+      "url": "https://www.mos.ru/moi-raion/otradnoe/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Страница рендерится JavaScript'ом, парсить из HTML нельзя. Заменена общей лентой mos.ru/rss с фильтром по ключевым словам (уровень 3)."
+    },
+    {
+      "name": "Бибирево Отрадное Медведково (Telegram)",
+      "url": "https://t.me/s/bibirevo_otradnoe",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Медведково • Отрадное • Бибирево (Telegram)",
+      "url": "https://t.me/s/svao_info",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Где в Отрадном (Telegram)",
+      "url": "https://t.me/s/otradnoeall",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 1,
+      "enabled": true
+    },
+    {
+      "name": "Север Столицы (окружная газета САО/СВАО)",
+      "url": "https://severstolici.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true
+    },
+    {
+      "name": "СВАО сейчас (Telegram)",
+      "url": "https://t.me/s/svao_now",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 2,
+      "enabled": true
+    },
+    {
+      "name": "СВАО.today (Telegram)",
+      "url": "https://t.me/s/svao_today",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 2,
+      "enabled": true
+    },
+    {
+      "name": "Звёздный Бульвар",
+      "url": "https://zbulvar.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true
+    },
+    {
+      "name": "СВАО online",
+      "url": "https://www.svao-online.ru/news.html",
+      "type": "html",
+      "parser": "svao_online",
+      "level": 2,
+      "enabled": true,
+      "_note": "Раздел новостей сайта; раздел документов (приказы, постановления) не разбирается."
+    },
+    {
+      "name": "Северный вестник",
+      "url": "https://gazeta-severny.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true
+    },
+    {
+      "name": "Алексеевский вестник (район Алексеевский)",
+      "url": "https://gazeta-alekseevsky.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО (тот же издательский дом, что и «Наше Отрадное»); нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Бибирево — наш дом (район Бибирево)",
+      "url": "https://gazeta-bibirevo.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Бутырские новости (район Бутырский)",
+      "url": "https://gazeta-butyrsky.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Вестник Бабушкинского района",
+      "url": "https://gazeta-babushkinsky.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Марьина Роща (район Марьина Роща)",
+      "url": "https://gazeta-marina-roscha.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Наша Лосинка (район Лосиноостровский)",
+      "url": "https://gazeta-losinka.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Марфино (район Марфино)",
+      "url": "https://gazeta-marfino.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Моё Лианозово (район Лианозово)",
+      "url": "https://gazeta-lianozovo.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Останкинские ведомости (район Останкинский)",
+      "url": "https://gazeta-ostankino.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Ростокинская панорама (район Ростокино)",
+      "url": "https://gazeta-rostokino.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Ярославский вестник (район Ярославский)",
+      "url": "https://gazeta-yaroslavsky.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Свиблово (район Свиблово)",
+      "url": "https://gazeta-sviblovo.ru/feed/",
+      "type": "rss",
+      "level": 2,
+      "enabled": true,
+      "_note": "Соседняя районная газета СВАО; нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "ОКЦ СВАО (окружной культурный центр)",
+      "url": "https://okcsvao.ru/news_svao",
+      "type": "html",
+      "parser": "tilda_feed",
+      "feeduid": "101539316671",
+      "recid": "1829963991",
+      "level": 2,
+      "enabled": true,
+      "_note": "Страница новостей — Tilda Feed: посты берутся из JSON-фида feeds.tildacdn.com (см. парсер tilda_feed в collect.py)."
+    },
+    {
+      "name": "Спорт Всегда (касса спортплощадок)",
+      "url": "https://sportvsegda.ru/",
+      "type": "html",
+      "level": 2,
+      "enabled": false,
+      "_note": "Касса/афиша аренды спортобъектов Москвы. Ленты и новостной ленты нет — сбор не ведётся. Запись включена, чтобы ссылки на него из Telegram-постов переключали новости на сайт (правило «источник не в Telegram»)."
+    },
+    {
+      "name": "РЭО (reo.ru)",
+      "url": "https://reo.ru/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Сайт Российского экологического оператора («Помощники земли»). Ленты нет — сбор не ведётся; ссылки из постов Управы Отрадное переключаются на сайт."
+    },
+    {
+      "name": "Яуза (yauza-epc.ru)",
+      "url": "http://yauza-epc.ru/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Сайт организации (Яуза, ЭПК) из постов Управы Отрадное. Ленты нет — сбор не ведётся; ссылки переключаются на сайт. Новости с этого сайта публикуются без фильтра содержания (select.py, NO_CONTENT_FILTER_DOMAINS; правило согласовано 2026-11-25, проверить до 2026-12-25)."
+    },
+    {
+      "name": "MASH (сайт)",
+      "url": "https://mash.ru/",
+      "type": "html",
+      "level": 3,
+      "enabled": false,
+      "_note": "Сайт медиа Mash (лонгриды). Ленты нет — сбор не ведётся; ссылки из постов MASH (Telegram) переключаются на сайт."
+    },
+    {
+      "name": "АЙДЖ (aij.ru)",
+      "url": "https://aij.ru/",
+      "type": "html",
+      "level": 3,
+      "enabled": false,
+      "_note": "Сайт конференции/программы (рекламные ссылки с utm из постов MASH). Сбор не ведётся; ссылки переключаются на сайт."
+    },
+    {
+      "name": "Sber Business Fest (sberbusiness.live)",
+      "url": "https://sberbusiness.live/",
+      "type": "html",
+      "level": 3,
+      "enabled": false,
+      "_note": "Сайт форума Сбера (рекламные ссылки с utm/erid из постов Moscow Plus). Сбор не ведётся; ссылки переключаются на сайт."
+    },
+    {
+      "name": "Вечерняя Москва (тег Отрадное)",
+      "url": "https://vm.ru/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Общая лента vm.ru; оставляем только новости с районными ключевыми словами."
+    },
+    {
+      "name": "Мос.ру (городская лента, фильтр по району)",
+      "url": "https://www.mos.ru/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "Moscow Plus (Telegram)",
+      "url": "https://t.me/s/moscowplus",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "MASH (Telegram)",
+      "url": "https://t.me/s/mash",
+      "type": "telegram",
+      "proxy": "psiphon",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "Коммерсантъ (общая лента)",
+      "url": "https://www.kommersant.ru/RSS/news.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "ТАСС (общая лента)",
+      "url": "https://tass.ru/rss/v2.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "Life (общая лента)",
+      "url": "https://life.ru/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "Московское долголетие (after55.moscow)",
+      "url": "https://after55.moscow/news",
+      "type": "html",
+      "parser": "tilda_feed",
+      "feeduid": "747240734331",
+      "recid": "1881614761",
+      "level": 2,
+      "enabled": true,
+      "_note": "Страница новостей — Tilda Feed: посты берутся из JSON-фида feeds.tildacdn.com (см. парсер tilda_feed в collect.py). Ссылки на сайт всплывали в постах Управы Отрадное."
+    },
+    {
+      "name": "Префектура ЦАО (cao.mos.ru)",
+      "url": "https://cao.mos.ru/",
+      "type": "html",
+      "parser": "otradnoe_mos",
+      "level": 3,
+      "enabled": true,
+      "_note": "Тот же шаблон ссылок /presscenter/news/detail/, что и у управы mos.ru — парсер otradnoe_mos. Окружные новости — нерелевантное по району отсеет фильтр содержания в select.py."
+    },
+    {
+      "name": "Говорит Москва",
+      "url": "https://govoritmoskva.ru/news/",
+      "type": "html",
+      "parser": "govoritmoskva",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "RSS у сайта нет, список /news/ — только за сегодня. Общегородские новости — по районным ключевым словам."
+    },
+    {
+      "name": "Москва 24",
+      "url": "https://www.m24.ru/rss.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Общая городская лента m24.ru; оставляем только новости с районными ключевыми словами."
+    },
+    {
+      "name": "МСК1.ру",
+      "url": "https://msk1.ru/rss-feeds/rss.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Городской портал («Москва районная»); нестандартный путь RSS-ленты rss-feeds/rss.xml. Общая лента — фильтр по районным ключевым словам."
+    },
+    {
+      "name": "360.ru",
+      "url": "https://360.ru/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Общая лента телеканала 360; оставляем только новости с районными ключевыми словами."
+    },
+    {
+      "name": "РИА Новости",
+      "url": "https://ria.ru/export/rss2/archive/index.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Общая лента РИА; оставляем только новости с районными ключевыми словами."
+    },
+    {
+      "name": "Московский комсомолец",
+      "url": "https://www.mk.ru/rss/news/index.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Общая лента МК; оставляем только новости с районными ключевыми словами."
+    },
+    {
+      "name": "РБК (главная лента)",
+      "url": "https://www.rbc.ru/",
+      "type": "html",
+      "parser": "rbc",
+      "level": 3,
+      "enabled": true,
+      "_note": "RSS недоступен; парсер разбирает ленту на главной. Уровень 3 — фильтр «Отрадное/СВАО» строго по содержанию."
+    },
+    {
+      "name": "Эксперт (лента новостей)",
+      "url": "https://expert.ru/news",
+      "type": "html",
+      "parser": "expert",
+      "level": 3,
+      "enabled": true,
+      "_note": "RSS нет; парсер разбирает страницу /news. Уровень 3 — фильтр строго по содержанию."
+    },
+    {
+      "name": "Известия (общая лента)",
+      "url": "https://iz.ru/xml/rss/all.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Кандидат 2026-11-28 (ссылки из постов СВАО сейчас); согласован 2026-11-29. Общая федеральная лента — фильтр по районным ключевым словам."
+    },
+    {
+      "name": "URA.RU (общая лента)",
+      "url": "https://ura.news/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Кандидат 2026-11-29 (ссылки из постов СВАО сейчас); согласован 2026-11-29. Общая федеральная лента — фильтр по районным ключевым словам."
+    },
+    {
+      "name": "Лента.ру (общая лента)",
+      "url": "https://lenta.ru/rss",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Кандидат 2026-11-30 (ссылки из постов СВАО сейчас); согласован 2026-11-30. Общая федеральная лента — фильтр по районным ключевым словам."
+    },
+    {
+      "name": "Russpass (сервис экскурсий)",
+      "url": "https://russpass.ru/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Кандидат 2026-11-30 (ссылки из постов Управы Отрадное); согласован 2026-11-30. Сервис экскурсий, ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Соцзащита Москвы — календарь льгот (msupport.dszn.ru)",
+      "url": "https://msupport.dszn.ru/calendar",
+      "type": "html",
+      "level": 2,
+      "enabled": false,
+      "_note": "Кандидат 2026-12-01 (ссылки из постов СВАО.today); согласован 2026-12-01. Календарь льгот и выплат ДСЗН, ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Катки Подмосковья (sport.mosreg.ru)",
+      "url": "https://sport.mosreg.ru/ice-rinks",
+      "type": "html",
+      "level": 3,
+      "enabled": false,
+      "_note": "Кандидат 2026-12-01 (ссылки из постов Moscow Plus); согласован 2026-12-01. Спортивный портал Московской области, ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Карта происшествий MASH (opermap.mash.ru)",
+      "url": "https://opermap.mash.ru/",
+      "type": "html",
+      "level": 3,
+      "enabled": false,
+      "_note": "Кандидат 2026-12-01 (ссылки из постов MASH (Telegram)); согласован 2026-12-01. Интерактивная карта, ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Зимняя программа Москвы (zima.mos.ru)",
+      "url": "https://zima.mos.ru/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Кандидат 2026-12-01 (ссылки из постов Управы Отрадное); согласован 2026-12-01. Городская зимняя программа («Добрая ёлка»), ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Город неравнодушных (gn.moscow)",
+      "url": "https://gn.moscow/",
+      "type": "html",
+      "level": 1,
+      "enabled": false,
+      "_note": "Кандидат 2026-12-01 (ссылки из постов Управы Отрадное); согласован 2026-12-03. Лендинг городской акции («Скоро вернёмся»), ленты нет — сбор не ведётся; ссылки из постов переключаются на сайт."
+    },
+    {
+      "name": "Газета.Ru (общая лента)",
+      "url": "https://www.gazeta.ru/export/rss/first.xml",
+      "type": "rss",
+      "level": 3,
+      "keywords": [
+        "Отрадное",
+        "СВАО",
+        "Северо-Восточн"
+      ],
+      "enabled": true,
+      "_note": "Кандидат 2026-12-02 (ссылки из постов СВАО сейчас); согласован 2026-12-03. Общая федеральная лента — фильтр по районным ключевым словам."
+    }
+  ]
+}

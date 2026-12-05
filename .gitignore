@@ -1,0 +1,29 @@
+# Секреты — никогда не публиковать
+.env
+
+# Служебные данные и следы работы конвейера
+_state/
+logs/
+tmp/
+temp/
+digest_raw/
+digest/
+weather_images/
+__pycache__/
+*.pyc
+
+# Локальные настройки Claude Code (права доступа — для этой машины)
+.claude/settings.local.json
+
+# Сгенерированные и личные файлы не для репозитория
+digest_*.html
+digest_selected.json
+.playwright-mcp/
+docs/*.docx
+SEO_audit_*.md
+
+# Диагностический мусор в _probe (не конвейерные файлы)
+_probe/tmp_media/
+_probe/*.html
+_probe/*.jpg
+

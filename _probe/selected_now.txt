@@ -1,0 +1,10 @@
+level=1 prio=2 | В Отрадном идёт уборка снега после мощного снегопада | https://gazeta-otradnoe.ru/v-otradnom-idyot-uborka-snega-posle-moshhnogo-snegopada/
+level=1 prio=2 | В Отрадном выявлены автомобили, имеющие признаки БРТС | https://otradnoe.mos.ru/presscenter/true/detail/13996913.html
+level=1 prio=2 | Доброе утро! | https://t.me/sosedi_otradnoe/19585
+level=1 prio=2 | На хачатуряна 7 забирают брошенное авто. | https://t.me/sosedi_otradnoe/19586
+level=1 prio=2 | ❄️ | https://t.me/uprava_otradnoe/10867
+level=1 prio=2 | 🟢 | https://t.me/uprava_otradnoe/10869
+level=1 prio=2 | 🏠 | https://t.me/uprava_otradnoe/10870
+level=1 prio=2 | ❄️ | https://t.me/uprava_otradnoe/10872
+level=1 prio=3 | Неисправные электроприборы могут стать причиной пожара | https://otradnoe.mos.ru/presscenter/true/detail/13997173.html
+level=1 prio=3 | Будьте осторожны на улице зимой! | https://otradnoe.mos.ru/presscenter/true/detail/13997163.html
