@@ -14,33 +14,33 @@ description: Общий путеводитель по репозиторию «�
 Планировщике Windows, Claude Code работает с кодом по запросу владельца.
 
 Ключевые документы: `CLAUDE.md` (правила работы и границы),
-`ПРАВИЛА_публикации.md` (отбор и оформление), `ПЛАН_публикация_и_черное_окно.md`.
+`docs/ПРАВИЛА_публикации.md` (отбор и оформление), `docs/ПЛАН_публикация_и_черное_окно.md`.
 
 ## Структура репозитория
 
 Конвейер дайджеста (порядок выполнения):
-- `collect.py` — сбор из источников (`sources.json`) в `digest_raw/ГГГГ-ММ-ДД.json`;
-- `select.py` — отбор в `digest_selected.json` (фильтры, дедуп — `textsim.py`, стоп-слова — `profanity.txt`);
-- `build_digest.py` + `make_html.py` — сборка `digest/ГГГГ-ММ-ДД/` (стиль — `style.json`);
-- `verify_images.py` — контроль качества картинок (брак заменяется);
-- `post.py` — публикация в Telegram (только через прокси Psiphon);
-- `cleanup.py` — удаление дайджестов старше 7 дней.
+- `scripts/collect.py` — сбор из источников (`config/sources.json`) в `digest_raw/ГГГГ-ММ-ДД.json`;
+- `scripts/select.py` — отбор в `digest_selected.json` (фильтры, дедуп — `scripts/textsim.py`, стоп-слова — `config/profanity.txt`);
+- `scripts/build_digest.py` + `scripts/make_html.py` — сборка `digest/ГГГГ-ММ-ДД/` (стиль — `config/style.json`);
+- `scripts/verify_images.py` — контроль качества картинок (брак заменяется);
+- `scripts/post.py` — публикация в Telegram (только через прокси Psiphon);
+- `scripts/cleanup.py` — удаление дайджестов старше 7 дней.
 
 Прочие скрипты:
-- `inbox.py` — приём сообщений читателей ботом, пересылка владельцу;
-- `weather_post.py` — погодные посты (утро/вечер, Open-Meteo);
-- `referral_post.py` — еженедельный промо-пост.
+- `scripts/inbox.py` — приём сообщений читателей ботом, пересылка владельцу;
+- `scripts/weather_post.py` — погодные посты (утро/вечер, Open-Meteo);
+- `scripts/referral_post.py` — еженедельный промо-пост.
 
 Запуск и обвязка:
-- `run_collect.bat` + `run_collect.vbs` — часовой цикл (сбор → отбор → чистка → HTML → картинки → публикация);
-- `run_post.bat/.vbs`, `run_inbox.bat/.vbs`, `run_weather.bat/.vbs`,
-  `run_weather_evening.vbs`, `run_referral.vbs` — невидимые обёртки для Планировщика;
+- `launcher/run_collect.bat` + `launcher/run_collect.vbs` — часовой цикл (сбор → отбор → чистка → HTML → картинки → публикация);
+- `launcher/run_post.bat/.vbs`, `launcher/run_inbox.bat/.vbs`, `launcher/run_weather.bat/.vbs`,
+  `launcher/run_weather_evening.vbs`, `launcher/run_referral.vbs` — невидимые обёртки для Планировщика;
 - `_probe/register_*.py` — пересоздание задач Планировщика (XML-механизм);
   `register_task.ps1` не использовать (теряет интервал повтора).
 
 Данные и служебное:
 - `digest_raw/`, `digest/` — сырьё и готовые дайджесты; `digest_selected.json` — текущая выборка;
-- `sources.json` — источники; `source_candidates.json` — кандидаты;
+- `config/sources.json` — источники; `config/source_candidates.json` — кандидаты;
 - `_state/` — отметки «уже сделано» (погода, промо, чистка);
 - `logs/` — журналы всех скриптов;
 - `tmp/` — черновики (в т.ч. черновые картинки); `weather_images/` — картинки погоды;
@@ -51,11 +51,11 @@ description: Общий путеводитель по репозиторию «�
 Python — только из виртуального окружения: `.venv\Scripts\python.exe`.
 Отдельный шаг вручную (из корня проекта):
 
-- сбор: `".venv/Scripts/python.exe" collect.py --hours 24`
-- отбор: `".venv/Scripts/python.exe" select.py`
-- сборка HTML: `".venv/Scripts/python.exe" make_html.py` затем `verify_images.py`
+- сбор: `".venv/Scripts/python.exe" scripts/collect.py --hours 24`
+- отбор: `".venv/Scripts/python.exe" scripts/select.py`
+- сборка HTML: `".venv/Scripts/python.exe" scripts/make_html.py` затем `scripts/verify_images.py`
 - полный цикл без публикации: `set SKIP_IMAGES=1` не нужен — публикацию
-  отдельного запуска `run_collect.bat` избегают; для теста пайплайна вызывать
+  отдельного запуска `launcher/run_collect.bat` избегают; для теста пайплайна вызывать
   шаги по одному.
 
 Состояние Планировщика — только команды чтения: `schtasks /query /tn <имя> /v`,
@@ -66,10 +66,10 @@ Python — только из виртуального окружения: `.venv
 
 - Комментарии и docstring — на русском; имена файлов/функций — латиницей.
 - Файлы с датой — только `ГГГГ-ММ-ДД` (ISO); названия итоговых артефактов
-  не менять: по ним `cleanup.py` и `verify_images.py` находят свои данные.
+  не менять: по ним `scripts/cleanup.py` и `scripts/verify_images.py` находят свои данные.
 - `.bat` — только CRLF (LF ломает cmd.exe); тестировать кликом из Проводника.
 - VBS хранят путь к проекту в Windows-1251 — при переносе папки править.
-- Изменил пороги/маркеры отбора — синхронно обновить `ПРАВИЛА_публикации.md`.
+- Изменил пороги/маркеры отбора — синхронно обновить `docs/ПРАВИЛА_публикации.md`.
 - Правка `.claude/settings.local.json` — синхронно пояснить в
   `.claude/РАЗРЕШЕНИЯ_читай_меня.md`, JSON проверить на валидность.
 - Из списка конвейерных файлов «на удаление не трогать» ничего не удалять.
@@ -94,5 +94,5 @@ Python — только из виртуального окружения: `.venv
 
 1. Прогнать конвейер целиком: collect → select → make_html → verify_images.
 2. Показать владельцу результат (HTML и текст поста) ДО публикации.
-3. Публикация в канал — только после явного «да» (этим ведает `post.py`,
+3. Публикация в канал — только после явного «да» (этим ведает `scripts/post.py`,
    роль publisher). Отправка чего-либо в Telegram без «да» запрещена.

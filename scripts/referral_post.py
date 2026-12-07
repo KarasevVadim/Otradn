@@ -38,7 +38,7 @@ from pathlib import Path
 
 import requests
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 STATE_DIR = BASE_DIR / "_state"
 STATE_FILE = STATE_DIR / "referral_posted.json"
 LOG_DIR = BASE_DIR / "logs"

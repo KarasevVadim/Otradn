@@ -30,7 +30,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 SELECTED = BASE / "digest_selected.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 TIMEOUT = 25

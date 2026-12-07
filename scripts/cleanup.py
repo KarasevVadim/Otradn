@@ -23,7 +23,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 RAW_DIR = BASE_DIR / "digest_raw"
 DIGEST_DIR = BASE_DIR / "digest"
 LOG_FILE = BASE_DIR / "logs" / "cleanup.log"

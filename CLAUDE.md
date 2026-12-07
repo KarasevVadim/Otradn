@@ -16,10 +16,10 @@ XML-механизмом: `_probe/register_collect_task.py`, `_probe/register_po
 и `_probe/register_inbox_task.py`;
 PowerShell-вариант `register_task.ps1` теряет интервал повтора — не использовать).
 
-Погодные посты: `weather_post.py` — утром (07:00) погода сейчас и на сегодня,
+Погодные посты: `scripts/weather_post.py` — утром (07:00) погода сейчас и на сегодня,
 вечером (18:00) прогноз на завтра; задачи `OtradnoeNewsWeatherMorning` и
-`OtradnoeNewsWeatherEvening` (невидимо через `run_weather.vbs` /
-`run_weather_evening.vbs`, пересоздание — `_probe/register_weather_task.py`).
+`OtradnoeNewsWeatherEvening` (невидимо через `launcher/run_weather.vbs` /
+`launcher/run_weather_evening.vbs`, пересоздание — `_probe/register_weather_task.py`).
 Данные — бесплатный API Open-Meteo по координатам Отрадного (без ключа,
 без прокси); публикация — через Psiphon. Окна публикации: утро — не позже
 10:00, вечер — не позже 23:30 (если компьютер был выключен, задача догоняет
@@ -27,12 +27,12 @@ PowerShell-вариант `register_task.ps1` теряет интервал по
 `_state/weather_posted.json`; журнал — `logs/weather.log`.
 
 Сообщения читателей: под каждым постом кнопка «📨 Прислать новость или
-предложение» (чат с ботом `ya_22_bot`); `inbox.py` пересылает их в чат
+предложение» (чат с ботом `ya_22_bot`); `scripts/inbox.py` пересылает их в чат
 «я ↔ бот» на телефон владельца (`ADMIN_CHAT_ID` в `.env`) и отвечает
 автору авто-ответом. Ответ читателю — с личного аккаунта (открыть
 «Переслано от: …»); ответы в самом чате с ботом уходят боту, не читателю.
 
-Промо-пост: `referral_post.py` — еженедельно в понедельник в 21:00
+Промо-пост: `scripts/referral_post.py` — еженедельно в понедельник в 21:00
 публикует партнёрский пост владельца со ссылкой (предпросмотр включён;
 кнопка «Прислать новость» — inline-клавиатурой). Задача
 `OtradnoeNewsReferral` (Пн 21:00 + при входе; пересоздание —
@@ -43,18 +43,18 @@ PowerShell-вариант `register_task.ps1` теряет интервал по
 журнал — `logs/referral.log`. `--force` — тест без записи отметки.
 
 Пайплайн дайджеста:
-1. `collect.py` — сбор новостей из источников (`sources.json`) в `digest_raw/`
-2. `select.py` — выборка новостей в `digest_selected.json`
-3. `build_digest.py` + `make_html.py` — сборка HTML-дайджеста (стиль — `style.json`)
-4. `verify_images.py` — контроль качества картинок (несоответствующие бракуются
-   и подбираются заново; запускается в `run_collect.bat` после `make_html`)
-5. `cleanup.py` — чистка устаревших дайджестов (по расписанию, удаляет строго
+1. `scripts/collect.py` — сбор новостей из источников (`config/sources.json`) в `digest_raw/`
+2. `scripts/select.py` — выборка новостей в `digest_selected.json`
+3. `scripts/build_digest.py` + `scripts/make_html.py` — сборка HTML-дайджеста (стиль — `config/style.json`)
+4. `scripts/verify_images.py` — контроль качества картинок (несоответствующие бракуются
+   и подбираются заново; запускается в `launcher/run_collect.bat` после `make_html`)
+5. `scripts/cleanup.py` — чистка устаревших дайджестов (по расписанию, удаляет строго
    старше «сегодня − 7 дней» по дате в имени файла/папки)
 
 Оба — часть конвейера, не тестовые файлы: из списка на удаление не трогать.
 
-План публикации и «чёрного окна» — `ПЛАН_публикация_и_черное_окно.md`.
-Правила отбора и оформления постов — `ПРАВИЛА_публикации.md` (синхронизировать
+План публикации и «чёрного окна» — `docs/ПЛАН_публикация_и_черное_окно.md`.
+Правила отбора и оформления постов — `docs/ПРАВИЛА_публикации.md` (синхронизировать
 с кодом при изменении порогов сворачивания/маркеров).
 
 # Как работаем
@@ -103,12 +103,13 @@ PowerShell-вариант `register_task.ps1` теряет интервал по
   `OtradnoeNewsPublish` — публикация (см. `_probe/history.txt` и память проекта).
 - Psiphon (`Downloads\psiphon3.exe`) — запускать через ярлык «Запуск Psiphon»:
   он сам гасит системный прокси, чтобы браузер ходил напрямую, а через
-  Psiphon шёл только `post.py` (`socks5h://127.0.0.1:8081`).
-- Скрипты проекта: `collect.py`, `select.py`, `build_digest.py`, `make_html.py`,
-  `verify_images.py`, `post.py` (публикация), `inbox.py` (приём сообщений
-  читателей), `weather_post.py` (погодные посты), `cleanup.py`,
-  `run_collect.bat`,
-  `register_task.ps1`; конфиги `sources.json`, `style.json`.
+  Psiphon шёл только `scripts/post.py` (`socks5h://127.0.0.1:8081`).
+- Скрипты проекта — в `scripts/`: `scripts/collect.py`, `scripts/select.py`, `scripts/build_digest.py`, `scripts/make_html.py`,
+  `scripts/verify_images.py`, `scripts/post.py` (публикация), `scripts/inbox.py` (приём сообщений
+  читателей), `scripts/weather_post.py` (погодные посты), `scripts/cleanup.py`;
+  запускатели для Планировщика — в `launcher/` (все `run_*.bat`, `run_*.vbs`);
+  конфиги в `config/`: `sources.json`, `style.json`,
+  `profanity.txt`, `source_candidates.json`.
 - `.claude/settings.local.json` — разрешения проекта. При любом его изменении
   синхронно редактируется `.claude/РАЗРЕШЕНИЯ_читай_меня.md` (пояснения на русском),
   JSON после правки проверять на валидность.
@@ -119,14 +120,14 @@ PowerShell-вариант `register_task.ps1` теряет интервал по
 в `.claude/skills/<имя>/SKILL.md` (методика «что и как»):
 
 - `dispatcher` — разбор запроса, распределение задач, параллельные ветки;
-- `collector` — сбор новостей (`collect.py`, `digest_raw/`);
-- `scout` — источники (`sources.json`, кандидаты `source_candidates.json`;
+- `collector` — сбор новостей (`scripts/collect.py`, `digest_raw/`);
+- `scout` — источники (`config/sources.json`, кандидаты `config/source_candidates.json`;
   кандидаты показывать только формой с галочками, группы ≤4);
-- `selector` — отбор (`select.py`, фильтры, дедуп, `ПРАВИЛА_публикации.md`);
-- `illustrator` — картинки (`make_html.py`, `verify_images.py`);
-- `publisher` — публикация (`post.py`; публикация в канал — только явное «да»);
-- `moderator` — читатели (`inbox.py`, жалобы; комментарии никогда не удаляются);
-- `technician` — техника (Планировщик, Psiphon, VBS/.bat, `cleanup.py`).
+- `selector` — отбор (`scripts/select.py`, фильтры, дедуп, `docs/ПРАВИЛА_публикации.md`);
+- `illustrator` — картинки (`scripts/make_html.py`, `scripts/verify_images.py`);
+- `publisher` — публикация (`scripts/post.py`; публикация в канал — только явное «да»);
+- `moderator` — читатели (`scripts/inbox.py`, жалобы; комментарии никогда не удаляются);
+- `technician` — техника (Планировщик, Psiphon, VBS/.bat, `scripts/cleanup.py`).
 
 Независимые задачи — запускать параллельно разными суб-агентами; цепочка
 сбор → отбор → картинки → публикация — последовательная. Планировщик Windows
@@ -154,6 +155,6 @@ PowerShell-вариант `register_task.ps1` теряет интервал по
   - `articles_html/<slug>.html` — статья, где `<slug>` — имя из URL статьи
     (латиница, цифры, `-` и `_`); русские буквы в именах не использовать.
 - Картинки статьи: `articles_html/images/<slug>.<расширение>`, рядом `<slug>.json`
-  с провенансом для `verify_images.py` — пара «картинка + json» неразделима.
-- Названия файлов итоговых артефактов менять нельзя: по ним чистка (`cleanup.py`)
+  с провенансом для `scripts/verify_images.py` — пара «картинка + json» неразделима.
+- Названия файлов итоговых артефактов менять нельзя: по ним чистка (`scripts/cleanup.py`)
   и контроль качества находят свои данные.

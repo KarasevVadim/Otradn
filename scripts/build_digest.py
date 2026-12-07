@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 MSK = timezone(timedelta(hours=3))
 
 # Заголовки разделов по уровням приоритета (см. sources.json)

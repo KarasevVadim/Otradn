@@ -12,13 +12,13 @@ description: Диспетчер конвейера «Отрадное». Раз�
 
 | Агент | Зона |
 |---|---|
-| collector | сбор новостей, `collect.py`, диагностика сбора, `digest_raw/` |
-| scout | источники: `sources.json`, разбор кандидатов `source_candidates.json` |
-| selector | отбор: `select.py`, фильтры содержания, дедуп, `ПРАВИЛА_публикации.md` |
-| illustrator | картинки: `make_html.py`, `verify_images.py` |
-| publisher | публикация: `post.py`, тексты постов, Telegram API |
-| moderator | читатели: `inbox.py`, сообщения, жалобы |
-| technician | техника: Планировщик, Psiphon, VBS/батники, `cleanup.py`, логи |
+| collector | сбор новостей, `scripts/collect.py`, диагностика сбора, `digest_raw/` |
+| scout | источники: `config/sources.json`, разбор кандидатов `config/source_candidates.json` |
+| selector | отбор: `scripts/select.py`, фильтры содержания, дедуп, `docs/ПРАВИЛА_публикации.md` |
+| illustrator | картинки: `scripts/make_html.py`, `scripts/verify_images.py` |
+| publisher | публикация: `scripts/post.py`, тексты постов, Telegram API |
+| moderator | читатели: `scripts/inbox.py`, сообщения, жалобы |
+| technician | техника: Планировщик, Psiphon, VBS/батники, `scripts/cleanup.py`, логи |
 
 ## Как распределять
 

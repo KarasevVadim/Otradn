@@ -47,7 +47,7 @@ from pathlib import Path
 
 import requests
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 STATE_DIR = BASE_DIR / "_state"
 STATE_FILE = STATE_DIR / "inbox_state.json"   # offset прочитанных обновлений
 LOG_DIR = BASE_DIR / "logs"
@@ -66,7 +66,7 @@ MSK = timezone(timedelta(hours=3))
 # --- Модерация комментариев (только оповещения, без удаления/бана) ---
 # Группа обсуждений канала: её id берётся из .env (DISCUSSION_CHAT_ID).
 # Если не задан — сообщения групп пропускаются, как раньше.
-PROFANITY_FILE = BASE_DIR / "profanity.txt"
+PROFANITY_FILE = BASE_DIR / "config" / "profanity.txt"
 
 # Латинские буквы-двойники → русские («xyй», «пиздeц» с латинской «e»)
 LATIN_LOOKALIKE = str.maketrans({

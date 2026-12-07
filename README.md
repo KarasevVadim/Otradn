@@ -20,40 +20,40 @@
 
 ## Возможности
 
-- **Сбор новостей** (`collect.py`) — RSS и HTML-источники из `sources.json`,
+- **Сбор новостей** (`scripts/collect.py`) — RSS и HTML-источники из `config/sources.json`,
   сырьё складывается в `digest_raw/ГГГГ-ММ-ДД.json`.
-- **Отбор** (`select.py`) — фильтры содержания, пороги значимости, дедупликация
-  по похожести текста (`textsim.py`), стоп-лист мата (`profanity.txt`).
-  Правила отбора описаны в `ПРАВИЛА_публикации.md`.
-- **Сборка дайджеста** (`build_digest.py`, `make_html.py`) — HTML-дайджест дня
-  в `digest/ГГГГ-ММ-ДД/` со стилем из `style.json` и подбором картинок цепочкой.
-- **Контроль картинок** (`verify_images.py`) — зрительная проверка соответствия
+- **Отбор** (`scripts/select.py`) — фильтры содержания, пороги значимости, дедупликация
+  по похожести текста (`scripts/textsim.py`), стоп-лист мата (`config/profanity.txt`).
+  Правила отбора описаны в `docs/ПРАВИЛА_публикации.md`.
+- **Сборка дайджеста** (`scripts/build_digest.py`, `scripts/make_html.py`) — HTML-дайджест дня
+  в `digest/ГГГГ-ММ-ДД/` со стилем из `config/style.json` и подбором картинок цепочкой.
+- **Контроль картинок** (`scripts/verify_images.py`) — зрительная проверка соответствия
   картинок текстам, забракованные заменяются заново.
-- **Публикация** (`post.py`) — отправка постов в Telegram через прокси
+- **Публикация** (`scripts/post.py`) — отправка постов в Telegram через прокси
   (SOCKS5 Psiphon), очередь, защита от повторов, соблюдение лимитов API.
-- **Сообщения читателей** (`inbox.py`) — под каждым постом кнопка «Прислать
+- **Сообщения читателей** (`scripts/inbox.py`) — под каждым постом кнопка «Прислать
   новость»; сообщения бота пересылаются владельцу, автору уходит авто-ответ.
-- **Погодные посты** (`weather_post.py`) — утром погода сейчас и на сегодня,
+- **Погодные посты** (`scripts/weather_post.py`) — утром погода сейчас и на сегодня,
   вечером прогноз на завтра (API Open-Meteo, без ключа); публикация в окнах
   07:00–10:00 и 18:00–23:30.
-- **Промо-пост** (`referral_post.py`) — еженедельно в понедельник в 21:00,
+- **Промо-пост** (`scripts/referral_post.py`) — еженедельно в понедельник в 21:00,
   не чаще одного поста в неделю и не чаще раза в 3 дня.
-- **Чистка** (`cleanup.py`) — удаляет дайджесты и сырьё старше 7 дней
+- **Чистка** (`scripts/cleanup.py`) — удаляет дайджесты и сырьё старше 7 дней
   (по дате в имени файла/папки).
 
 ## Схема конвейера
 
 ```
-источники (sources.json)
-        │  каждый час (OtradnoeNewsCollect → run_collect.bat)
+источники (config/sources.json)
+        │  каждый час (OtradnoeNewsCollect → launcher/run_collect.bat)
         ▼
-collect.py ──► digest_raw/ГГГГ-ММ-ДД.json
+scripts/collect.py ──► digest_raw/ГГГГ-ММ-ДД.json
         ▼
-select.py ──► digest_selected.json
+scripts/select.py ──► digest_selected.json
         ▼
-make_html.py + verify_images.py ──► digest/ГГГГ-ММ-ДД/  (HTML + картинки)
+scripts/make_html.py + scripts/verify_images.py ──► digest/ГГГГ-ММ-ДД/  (HTML + картинки)
         ▼
-post.py ──► Telegram-канал  (каждые 2 минуты, OtradnoeNewsPublish, через Psiphon)
+scripts/post.py ──► Telegram-канал  (каждые 2 минуты, OtradnoeNewsPublish, через Psiphon)
 ```
 
 ## Запуск
@@ -62,15 +62,15 @@ post.py ──► Telegram-канал  (каждые 2 минуты, OtradnoeNew
 
 ```powershell
 # виртуальное окружение проекта
-.venv\Scripts\python.exe collect.py --hours 24   # сбор
-.venv\Scripts\python.exe select.py               # отбор
-.venv\Scripts\python.exe make_html.py            # сборка HTML
-.venv\Scripts\python.exe verify_images.py        # контроль картинок
-.venv\Scripts\python.exe post.py                 # публикация (нужен Psiphon)
+.venv\Scripts\python.exe scripts/collect.py --hours 24   # сбор
+.venv\Scripts\python.exe scripts/select.py               # отбор
+.venv\Scripts\python.exe scripts/make_html.py            # сборка HTML
+.venv\Scripts\python.exe scripts/verify_images.py        # контроль картинок
+.venv\Scripts\python.exe scripts/post.py                 # публикация (нужен Psiphon)
 ```
 
 Полный часовой цикл (сбор → отбор → чистка → HTML → картинки → публикация)
-выполняет `run_collect.bat` — его и запускает Планировщик.
+выполняет `launcher/run_collect.bat` — его и запускает Планировщик.
 
 ## Задачи Планировщика Windows
 
@@ -91,14 +91,19 @@ XML-механизмом скриптами `_probe/register_*.py`.
 
 ```
 ├── CLAUDE.md                      # правила работы с проектом
-├── ПРАВИЛА_публикации.md          # отбор и оформление постов
-├── ПЛАН_публикация_и_черное_окно.md
-├── sources.json                   # источники новостей
-├── style.json                     # стиль дайджеста
-├── collect.py / select.py / build_digest.py / make_html.py
-├── verify_images.py / post.py / inbox.py
-├── weather_post.py / referral_post.py / cleanup.py / textsim.py
-├── run_*.bat, run_*.vbs           # обёртки запуска для Планировщика
+├── docs/                          # документы
+│   ├── ПРАВИЛА_публикации.md      # отбор и оформление постов
+│   └── ПЛАН_публикация_и_черное_окно.md
+├── config/                        # настройки конвейера
+│   ├── sources.json               # источники новостей
+│   ├── style.json                 # стиль дайджеста
+│   ├── profanity.txt              # стоп-лист мата
+│   └── source_candidates.json     # кандидаты в источники
+├── scripts/                       # скрипты конвейера (python)
+│   ├── collect.py, select.py, build_digest.py, make_html.py
+│   ├── verify_images.py, post.py, inbox.py
+│   └── weather_post.py, referral_post.py, cleanup.py, textsim.py
+├── launcher/                      # обёртки запуска для Планировщика (run_*.bat, run_*.vbs)
 ├── _probe/                        # регистрация задач (XML), история изменений
 ├── _state/                        # отметки «уже сделано» (повторы исключены)
 ├── digest_raw/                    # сырьё: ГГГГ-ММ-ДД.json
@@ -112,7 +117,7 @@ XML-механизмом скриптами `_probe/register_*.py`.
 - `.env` хранит токен бота и `ADMIN_CHAT_ID` — в git не попадает
   (см. `.gitignore`), публиковать нельзя.
 - Psiphon используется только в режиме прокси (SOCKS 127.0.0.1:8081);
-  через него ходит только `post.py`, остальной трафик — напрямую.
+  через него ходит только `scripts/post.py`, остальной трафик — напрямую.
 
 ## Скиллы Claude Code
 

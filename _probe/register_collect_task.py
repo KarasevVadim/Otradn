@@ -40,7 +40,7 @@ XML = f"""<?xml version="1.0" encoding="UTF-16"?>
   <Actions Context="Author">
     <Exec>
       <Command>wscript.exe</Command>
-      <Arguments>"{DIR}\\run_collect.vbs"</Arguments>
+      <Arguments>"{DIR}\\launcher\\run_collect.vbs"</Arguments>
       <WorkingDirectory>{DIR}</WorkingDirectory>
     </Exec>
   </Actions>

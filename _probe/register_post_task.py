@@ -36,7 +36,7 @@ XML = f"""<?xml version="1.0" encoding="UTF-16"?>
   <Actions Context="Author">
     <Exec>
       <Command>wscript.exe</Command>
-      <Arguments>"{DIR}\\run_post.vbs"</Arguments>
+      <Arguments>"{DIR}\\launcher\\run_post.vbs"</Arguments>
       <WorkingDirectory>{DIR}</WorkingDirectory>
     </Exec>
   </Actions>
@@ -53,7 +53,7 @@ xml_path = os.path.join(DIR, "_probe", "post_task.xml")
 with open(xml_path, "w", encoding="utf-16") as f:
     f.write(XML)
 print("XML записан:", xml_path)
-print("Arguments в XML:", f'"{DIR}\\run_post.vbs"')
+print("Arguments в XML:", f'"{DIR}\\launcher\\run_post.vbs"')
 print("Старт:", START)
 
 # Регистрация (schtasks через subprocess — без искажения путей bash'ем)

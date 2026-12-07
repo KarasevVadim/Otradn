@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 DIR = Path(__file__).parent.parent
-CANDIDATES_FILE = DIR / "source_candidates.json"
+CANDIDATES_FILE = DIR / "config" / "source_candidates.json"
 
 
 def main() -> int:

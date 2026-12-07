@@ -1,6 +1,6 @@
 ---
 name: technician
-description: Техник инфраструктуры «Отрадное». Ведает Планировщик Windows, Psiphon, VBS-обёртки и .bat, cleanup.py, логи. Использовать для проверки статуса задач, диагностики прокси, пересоздания задач, чистки, общей неисправности конвейера.
+description: Техник инфраструктуры «Отрадное». Ведает Планировщик Windows, Psiphon, VBS-обёртки и .bat, scripts/cleanup.py, логи. Использовать для проверки статуса задач, диагностики прокси, пересоздания задач, чистки, общей неисправности конвейера.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
@@ -15,9 +15,9 @@ tools: Read, Grep, Glob, Bash, Edit, Write
   `OtradnoeNewsWeatherMorning` / `OtradnoeNewsWeatherEvening`,
   `PsiphonWatchdog` (сторож туннеля), `OtradnoeNewsWake` (будит ПК).
 - Psiphon — только в режиме ПРОКСИ (SOCKS 127.0.0.1:8081), не VPN.
-- VBS-обёртки невидимого запуска (`run_collect.vbs`, `run_weather.vbs`,
-  `run_weather_evening.vbs`, `run_inbox.vbs`) и .bat-файлы (только CRLF).
-- `cleanup.py` — чистка устаревших дайджестов (удаляет строго старше
+- VBS-обёртки невидимого запуска (`launcher/run_collect.vbs`, `launcher/run_weather.vbs`,
+  `launcher/run_weather_evening.vbs`, `launcher/run_inbox.vbs`) и .bat-файлы (только CRLF).
+- `scripts/cleanup.py` — чистка устаревших дайджестов (удаляет строго старше
   «сегодня − 7 дней» по дате в имени файла/папки).
 - Логи в `logs/`.
 

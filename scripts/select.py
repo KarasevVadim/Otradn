@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 RAW_DIR = BASE_DIR / "digest_raw"
 OUT_FILE = BASE_DIR / "digest_selected.json"
 

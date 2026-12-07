@@ -26,8 +26,8 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-BASE_DIR = Path(__file__).parent
-SOURCES_FILE = BASE_DIR / "sources.json"
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
+SOURCES_FILE = BASE_DIR / "config" / "sources.json"
 RAW_DIR = BASE_DIR / "digest_raw"
 
 # Часовой пояс Москвы (UTC+3)
@@ -46,7 +46,7 @@ REQUEST_TIMEOUT = 20  # секунд
 # Файл накопления доменов-кандидатов в источники (наполняется из Telegram-постов,
 # просматривается и согласовывается вручную; напоминание — задача
 # OtradnoeSourcesReminder в Планировщике)
-CANDIDATES_FILE = BASE_DIR / "source_candidates.json"
+CANDIDATES_FILE = BASE_DIR / "config" / "source_candidates.json"
 
 # Домены, которые не считаются первоисточником новости: мессенджеры, соцсети,
 # видеохостинги, донаты, сокращатели ссылок и служебные страницы Telegram

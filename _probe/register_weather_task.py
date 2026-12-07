@@ -62,8 +62,8 @@ XML_TEMPLATE = """<?xml version="1.0" encoding="UTF-16"?>
 
 # имя задачи → (vbs, время старта, длительность повторов)
 TASKS = {
-    "OtradnoeNewsWeatherMorning": ("run_weather.vbs", "06:00", "PT4H"),   # 06, 07, 08, 09
-    "OtradnoeNewsWeatherEvening": ("run_weather_evening.vbs", "18:00", "PT5H"),  # 18…23
+    "OtradnoeNewsWeatherMorning": ("launcher\\run_weather.vbs", "06:00", "PT4H"),   # 06, 07, 08, 09
+    "OtradnoeNewsWeatherEvening": ("launcher\\run_weather_evening.vbs", "18:00", "PT5H"),  # 18…23
 }
 
 for name, (vbs, start, duration) in TASKS.items():

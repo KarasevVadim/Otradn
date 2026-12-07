@@ -27,7 +27,7 @@ from pathlib import Path
 
 import requests
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 sys.path.insert(0, str(BASE))
 import make_html as m  # noqa: E402
 

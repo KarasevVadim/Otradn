@@ -52,7 +52,7 @@ XML_TEMPLATE = """<?xml version="1.0" encoding="UTF-16"?>
   <Actions Context="Author">
     <Exec>
       <Command>wscript.exe</Command>
-      <Arguments>"{DIR}\\run_referral.vbs"</Arguments>
+      <Arguments>"{DIR}\\launcher\\run_referral.vbs"</Arguments>
       <WorkingDirectory>{DIR}</WorkingDirectory>
     </Exec>
   </Actions>

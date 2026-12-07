@@ -43,7 +43,7 @@ import requests
 # Правила похожести текстов — общие с select.py (см. textsim.py)
 from textsim import dedup_words, is_duplicate
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # корень проекта (скрипты живут в scripts/)
 RAW_DIR = BASE_DIR / "digest_raw"
 STATE_DIR = BASE_DIR / "_state"
 PUBLISHED_FILE = STATE_DIR / "published.json"
@@ -397,7 +397,7 @@ def _remember_message(resp, title: str = "") -> None:
 def publish(session: requests.Session, token: str, channel: str, it: dict) -> None:
     """Публикует одну новость; при ошибке Telegram бросает исключение.
 
-    Формат по правилам ПРАВИЛА_публикации.md: сначала картинка, под ней
+    Формат по правилам docs/ПРАВИЛА_публикации.md: сначала картинка, под ней
     заголовок и пересказ сути (полный текст источника не публикуется —
     авторские права); в конце «Источник: <имя ресурса>». Картинка — из
     подобранных материалов дайджеста (make_html + verify_images), при

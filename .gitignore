@@ -11,6 +11,7 @@ digest/
 weather_images/
 __pycache__/
 *.pyc
+_backup/
 
 # Локальные настройки Claude Code (права доступа — для этой машины)
 .claude/settings.local.json

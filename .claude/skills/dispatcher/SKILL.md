@@ -8,14 +8,14 @@ description: Методика диспетчера конвейера «Отра
 ## Карта конвейера
 
 - Каждый час Планировщик запускает цепочку:
-  `collect.py` (сбор, `--hours 24`) → `select.py` (отбор топ-10 в
-  `digest_selected.json`) → `cleanup.py` (чистка) → `make_html.py` +
-  `verify_images.py` (страницы и картинки) → `post.py` (публикация в Telegram).
+  `scripts/collect.py` (сбор, `--hours 24`) → `scripts/select.py` (отбор топ-10 в
+  `digest_selected.json`) → `scripts/cleanup.py` (чистка) → `scripts/make_html.py` +
+  `scripts/verify_images.py` (страницы и картинки) → `scripts/post.py` (публикация в Telegram).
 - Отдельно от часовой цепочки:
-  - `post.py` — каждые 2 минуты (догоняющая публикация);
-  - `inbox.py` — каждые 2 минуты (сообщения читателей);
-  - `weather_post.py` — в 07:00 и 18:00 с почасовыми повторами.
-- `build_digest.py` (`digest.md`) в конвейер не входит — строится вручную.
+  - `scripts/post.py` — каждые 2 минуты (догоняющая публикация);
+  - `scripts/inbox.py` — каждые 2 минуты (сообщения читателей);
+  - `scripts/weather_post.py` — в 07:00 и 18:00 с почасовыми повторами.
+- `scripts/build_digest.py` (`digest.md`) в конвейер не входит — строится вручную.
 
 ## Роли агентов
 

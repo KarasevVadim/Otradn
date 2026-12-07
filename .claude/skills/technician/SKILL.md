@@ -8,7 +8,7 @@ description: Методика техника инфраструктуры «От
 ## Задачи Планировщика Windows
 
 - Карта задач:
-  - `OtradnoeNewsCollect` — каждый час, невидимо через `run_collect.vbs` → `run_collect.bat`.
+  - `OtradnoeNewsCollect` — каждый час, невидимо через `launcher/run_collect.vbs` → `launcher/run_collect.bat`.
   - `OtradnoeNewsPublish` и `OtradnoeNewsInbox` — каждые 2 минуты.
   - `OtradnoeNewsWeatherMorning` (07:00) и `OtradnoeNewsWeatherEvening` (18:00) — с почасовыми повторами.
   - `PsiphonWatchdog` — сторож туннеля Psiphon.
@@ -20,8 +20,8 @@ description: Методика техника инфраструктуры «От
 
 ## Невидимый запуск
 
-- VBS-обёртки: `run_collect.vbs`, `run_weather.vbs`, `run_weather_evening.vbs`,
-  `run_inbox.vbs` — чёрное окно cmd.exe не должно мигать.
+- VBS-обёртки: `launcher/run_collect.vbs`, `launcher/run_weather.vbs`, `launcher/run_weather_evening.vbs`,
+  `launcher/run_inbox.vbs` — чёрное окно cmd.exe не должно мигать.
 - VBS хранят путь к проекту в Windows-1251 — при переносе проекта в другую
   папку их надо править.
 - .bat — только CRLF: LF ломает cmd.exe; тестировать кликом из Explorer,
@@ -35,7 +35,7 @@ description: Методика техника инфраструктуры «От
 - Прокси нужен только для Telegram; сайты читаются напрямую.
 - Проверка живости — TCP-подключение к порту 8081 (таймаут 2 сек).
 - Запуск Psiphon — ярлыком «Запуск Psiphon»: он гасит системный прокси,
-  через Psiphon ходит только `post.py`.
+  через Psiphon ходит только `scripts/post.py`.
 
 ## Диагностика
 
@@ -45,7 +45,7 @@ description: Методика техника инфраструктуры «От
 - Логи: `logs/collect.log`, `logs/select.log`, `logs/publish.log`,
   `logs/publish_traceback.log`, `logs/weather.log`, `logs/cleanup.log`.
 
-## Чистка (cleanup.py)
+## Чистка (scripts/cleanup.py)
 
 - `KEEP_DAYS = 7`, отсечка «сегодня − 7 дней».
 - Удаляет безвозвратно (мимо корзины): `digest_raw/ГГГГ-ММ-ДД.json` и папки
@@ -57,6 +57,6 @@ description: Методика техника инфраструктуры «От
 - Имена файлов с датой — только `ГГГГ-ММ-ДД`; названия итоговых артефактов
   не менять: по ним чистка и контроль качества находят свои данные.
 - Из списка файлов «на удаление не трогать» ничего не удалять (конвейерные:
-  `collect.py`, `select.py`, `build_digest.py`, `make_html.py`,
-  `verify_images.py`, `cleanup.py`, `post.py`, `inbox.py`, `weather_post.py`,
-  `run_collect.bat` и конфиги).
+  `scripts/collect.py`, `scripts/select.py`, `scripts/build_digest.py`, `scripts/make_html.py`,
+  `scripts/verify_images.py`, `scripts/cleanup.py`, `scripts/post.py`, `scripts/inbox.py`, `scripts/weather_post.py`,
+  `launcher/run_collect.bat` и конфиги).

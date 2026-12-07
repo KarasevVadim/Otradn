@@ -35,7 +35,7 @@ XML = f"""<?xml version="1.0" encoding="UTF-16"?>
   <Actions Context="Author">
     <Exec>
       <Command>wscript.exe</Command>
-      <Arguments>"{DIR}\\run_reminder.vbs"</Arguments>
+      <Arguments>"{DIR}\\launcher\\run_reminder.vbs"</Arguments>
       <WorkingDirectory>{DIR}</WorkingDirectory>
     </Exec>
   </Actions>
